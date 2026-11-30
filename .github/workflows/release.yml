@@ -22,7 +22,7 @@ jobs:
         with:
           password: ${{ secrets.PYPI_API_KEY }}
       - name: Upload assets to release
-        uses: AButler/upload-release-assets@v3.0.1
+        uses: AButler/upload-release-assets@v4.0.0
         with:
           files: 'dist/*'
           repo-token: ${{ secrets.GITHUB_TOKEN }}
