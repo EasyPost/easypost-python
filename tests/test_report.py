@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import pytest
 
 from easypost.constant import (
@@ -94,3 +96,20 @@ def test_report_get_next_page(report_type, page_size, test_client):
     except Exception as e:
         if e.message != NO_MORE_PAGES_ERROR:
             raise Exception(_TEST_FAILED_INTENTIONALLY_ERROR)
+
+
+@pytest.mark.vcr()  # Cassette not needed due to mocking, but used to avoid making real bogus API calls
+def test_report_get_next_page_keeps_date_filters(test_client):
+    first_page_response = {"reports": [{"id": "shprep_123"}], "has_more": True}
+
+    with patch("easypost.requestor.Requestor.request", return_value=first_page_response):
+        first_page = test_client.report.all(
+            type="shipment", start_datetime="2026-01-01", end_datetime="2026-01-31", page_size=1
+        )
+
+    with patch("easypost.requestor.Requestor.request", return_value=first_page_response) as mock_request:
+        test_client.report.get_next_page(reports=first_page, page_size=1)
+
+    params = mock_request.call_args.kwargs["params"]
+    assert params["start_datetime"] == "2026-01-01"
+    assert params["end_datetime"] == "2026-01-31"

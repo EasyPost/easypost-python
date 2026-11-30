@@ -57,6 +57,9 @@ class TrackerService(BaseService):
             "tracking_code": trackers.get(_FILTERS_KEY, {}).get(
                 "tracking_code"
             ),  # Use the same tracking_code as the last page
+            "tracking_codes": trackers.get(_FILTERS_KEY, {}).get(
+                "tracking_codes"
+            ),  # Use the same tracking_codes as the last page
             "carrier": trackers.get(_FILTERS_KEY, {}).get("carrier"),  # Use the same carrier as the last page
         }
 

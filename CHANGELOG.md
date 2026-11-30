@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Next Release
+
+- Fixes `report.get_next_page` dropping the `start_datetime` and `end_datetime` filters of the original `all` call
+- Fixes `tracker.get_next_page` dropping the `tracking_codes` filter of the original `all` call
+
 ## v10.9.0 (2026-11-09)
 
 - Removes the legacy Google App Engine `urlfetch` transport; all requests now use `requests`
