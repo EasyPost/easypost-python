@@ -23,7 +23,7 @@ jobs:
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
       - name: Upload assets to release
-        uses: AButler/upload-release-assets@v3.0.1
+        uses: AButler/upload-release-assets@v4.0.0
         with:
           files: 'dist/*'
           repo-token: ${{ secrets.GITHUB_TOKEN }}
