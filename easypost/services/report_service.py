@@ -41,8 +41,6 @@ class ReportService(BaseService):
         filters = {
             "key": "reports",
             "type": params.get("type", None),
-            "start_datetime": params.get("start_datetime"),
-            "end_datetime": params.get("end_datetime"),
         }
 
         report_type = params.pop("type")
@@ -74,8 +72,6 @@ class ReportService(BaseService):
             "before_id": reports["reports"][-1].id,
             "page_size": page_size,
             "type": reports.get(_FILTERS_KEY, {}).get("type"),  # Use the same type as the last page
-            "start_datetime": reports.get(_FILTERS_KEY, {}).get("start_datetime"),
-            "end_datetime": reports.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:

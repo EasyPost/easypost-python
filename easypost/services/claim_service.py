@@ -30,6 +30,8 @@ class ClaimService(BaseService):
         """Retrieve a list of Claims."""
         filters = {
             "key": "claims",
+            "type": params.get("type"),
+            "status": params.get("status"),
             "start_datetime": params.get("start_datetime"),
             "end_datetime": params.get("end_datetime"),
         }
@@ -52,6 +54,8 @@ class ClaimService(BaseService):
         params = {
             "before_id": claims["claims"][-1].id,
             "page_size": page_size,
+            "type": claims.get(_FILTERS_KEY, {}).get("type"),
+            "status": claims.get(_FILTERS_KEY, {}).get("status"),
             "start_datetime": claims.get(_FILTERS_KEY, {}).get("start_datetime"),
             "end_datetime": claims.get(_FILTERS_KEY, {}).get("end_datetime"),
         }

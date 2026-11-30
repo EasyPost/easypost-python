@@ -3,7 +3,6 @@ from typing import (
     Optional,
 )
 
-from easypost.constant import _FILTERS_KEY
 from easypost.easypost_object import convert_to_easypost_object
 from easypost.models import User
 from easypost.requestor import (
@@ -76,20 +75,12 @@ class UserService(BaseService):
 
     def all_children(self, **params) -> dict[str, Any]:
         """Retrieve a paginated list of children from the API."""
-        filters = {
-            "key": "children",
-            "start_datetime": params.get("start_datetime"),
-            "end_datetime": params.get("end_datetime"),
-        }
-
         url = "/users/children"
         response = Requestor(self._client).request(
             method=RequestMethod.GET,
             url=url,
             params=params,
         )
-
-        response[_FILTERS_KEY] = filters  # Save the filters used to reference in potential get_next_page call
 
         return convert_to_easypost_object(response=response)
 
@@ -105,8 +96,6 @@ class UserService(BaseService):
         params = {
             "after_id": children["children"][-1].id,
             "page_size": page_size,
-            "start_datetime": children.get(_FILTERS_KEY, {}).get("start_datetime"),
-            "end_datetime": children.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:

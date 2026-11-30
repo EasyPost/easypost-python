@@ -61,8 +61,6 @@ class ReferralCustomerService(BaseService):
         """
         filters = {
             "key": "referral_customers",
-            "start_datetime": params.get("start_datetime"),
-            "end_datetime": params.get("end_datetime"),
         }
 
         url = "/referral_customers"
@@ -85,8 +83,6 @@ class ReferralCustomerService(BaseService):
         params = {
             "before_id": referral_customers["referral_customers"][-1].id,
             "page_size": page_size,
-            "start_datetime": referral_customers.get(_FILTERS_KEY, {}).get("start_datetime"),
-            "end_datetime": referral_customers.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:
