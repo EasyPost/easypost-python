@@ -3,6 +3,7 @@ from typing import (
     Optional,
 )
 
+from easypost.constant import _FILTERS_KEY
 from easypost.easypost_object import convert_to_easypost_object
 from easypost.models import Claim
 from easypost.requestor import (
@@ -29,6 +30,8 @@ class ClaimService(BaseService):
         """Retrieve a list of Claims."""
         filters = {
             "key": "claims",
+            "start_datetime": params.get("start_datetime"),
+            "end_datetime": params.get("end_datetime"),
         }
 
         return self._all_resources(class_name=self._model_class, filters=filters, beta=False, **params)
@@ -49,6 +52,8 @@ class ClaimService(BaseService):
         params = {
             "before_id": claims["claims"][-1].id,
             "page_size": page_size,
+            "start_datetime": claims.get(_FILTERS_KEY, {}).get("start_datetime"),
+            "end_datetime": claims.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:

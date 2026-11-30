@@ -2,7 +2,7 @@
 
 ## Next Release
 
-- Fixes `report.get_next_page` dropping the `start_datetime` and `end_datetime` filters of the original `all` call
+- Fixes `get_next_page` (addresses, claims, events, insurances, pickups, referral customers, refunds, reports, scan forms, shipments and trackers) and `get_next_page_of_children` dropping the `start_datetime` and `end_datetime` filters of the original list call
 - Fixes `tracker.get_next_page` dropping the `tracking_codes` filter of the original `all` call
 
 ## v10.9.0 (2026-11-09)

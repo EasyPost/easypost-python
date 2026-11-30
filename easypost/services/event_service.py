@@ -3,6 +3,7 @@ from typing import (
     Optional,
 )
 
+from easypost.constant import _FILTERS_KEY
 from easypost.easypost_object import convert_to_easypost_object
 from easypost.models import (
     Event,
@@ -28,6 +29,8 @@ class EventService(BaseService):
         """Retrieve a list of Events."""
         filters = {
             "key": "events",
+            "start_datetime": params.get("start_datetime"),
+            "end_datetime": params.get("end_datetime"),
         }
 
         return self._all_resources(self._model_class, filters, **params)
@@ -64,6 +67,8 @@ class EventService(BaseService):
         params = {
             "before_id": events["events"][-1].id,
             "page_size": page_size,
+            "start_datetime": events.get(_FILTERS_KEY, {}).get("start_datetime"),
+            "end_datetime": events.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:
