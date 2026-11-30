@@ -23,6 +23,8 @@ class TrackerService(BaseService):
             "tracking_code": params.get("tracking_code"),
             "tracking_codes": params.get("tracking_codes"),
             "carrier": params.get("carrier"),
+            "start_datetime": params.get("start_datetime"),
+            "end_datetime": params.get("end_datetime"),
         }
         # Make Ruby on Rails happy with proper URL encoding
         if params.get("tracking_codes"):
@@ -57,7 +59,12 @@ class TrackerService(BaseService):
             "tracking_code": trackers.get(_FILTERS_KEY, {}).get(
                 "tracking_code"
             ),  # Use the same tracking_code as the last page
+            "tracking_codes": trackers.get(_FILTERS_KEY, {}).get(
+                "tracking_codes"
+            ),  # Use the same tracking_codes as the last page
             "carrier": trackers.get(_FILTERS_KEY, {}).get("carrier"),  # Use the same carrier as the last page
+            "start_datetime": trackers.get(_FILTERS_KEY, {}).get("start_datetime"),
+            "end_datetime": trackers.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:

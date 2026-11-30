@@ -39,6 +39,8 @@ class ShipmentService(BaseService):
             "key": "shipments",
             "include_children": params.get("include_children"),
             "purchased": params.get("purchased"),
+            "start_datetime": params.get("start_datetime"),
+            "end_datetime": params.get("end_datetime"),
         }
 
         return self._all_resources(self._model_class, filters, **params)
@@ -63,6 +65,8 @@ class ShipmentService(BaseService):
             "include_children": shipments.get(_FILTERS_KEY, {}).get("include_children"),
             # Use the same purchased as the last page
             "purchased": shipments.get(_FILTERS_KEY, {}).get("purchased"),
+            "start_datetime": shipments.get(_FILTERS_KEY, {}).get("start_datetime"),
+            "end_datetime": shipments.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:

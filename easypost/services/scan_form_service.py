@@ -3,6 +3,7 @@ from typing import (
     Optional,
 )
 
+from easypost.constant import _FILTERS_KEY
 from easypost.models import ScanForm
 from easypost.services.base_service import BaseService
 
@@ -20,6 +21,8 @@ class ScanFormService(BaseService):
         """Retrieve a list of ScanForms."""
         filters = {
             "key": "scan_forms",
+            "start_datetime": params.get("start_datetime"),
+            "end_datetime": params.get("end_datetime"),
         }
 
         return self._all_resources(self._model_class, filters, **params)
@@ -40,6 +43,8 @@ class ScanFormService(BaseService):
         params = {
             "before_id": scan_forms["scan_forms"][-1].id,
             "page_size": page_size,
+            "start_datetime": scan_forms.get(_FILTERS_KEY, {}).get("start_datetime"),
+            "end_datetime": scan_forms.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:

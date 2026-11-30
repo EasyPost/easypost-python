@@ -3,6 +3,7 @@ from typing import (
     Optional,
 )
 
+from easypost.constant import _FILTERS_KEY
 from easypost.easypost_object import convert_to_easypost_object
 from easypost.models import Pickup
 from easypost.requestor import (
@@ -25,6 +26,8 @@ class PickupService(BaseService):
         """Retrieve a list of Pickups."""
         filters = {
             "key": "pickups",
+            "start_datetime": params.get("start_datetime"),
+            "end_datetime": params.get("end_datetime"),
         }
 
         return self._all_resources(self._model_class, filters, **params)
@@ -45,6 +48,8 @@ class PickupService(BaseService):
         params = {
             "before_id": pickups["pickups"][-1].id,
             "page_size": page_size,
+            "start_datetime": pickups.get(_FILTERS_KEY, {}).get("start_datetime"),
+            "end_datetime": pickups.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:

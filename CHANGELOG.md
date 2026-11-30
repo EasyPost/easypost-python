@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v10.9.1 (2026-11-30)
+
+- Fixes `get_next_page` (claims, events, insurances, pickups, refunds, scan forms, shipments and trackers) dropping the `start_datetime` and `end_datetime` filters of the original `all` call
+- Fixes `claim.get_next_page` dropping the `type` and `status` filters of the original `all` call
+- Fixes `tracker.get_next_page` dropping the `tracking_codes` filter of the original `all` call
+
 ## v10.9.0 (2026-11-09)
 
 - Removes the legacy Google App Engine `urlfetch` transport; all requests now use `requests`

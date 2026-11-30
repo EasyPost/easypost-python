@@ -3,6 +3,7 @@ from typing import (
     Optional,
 )
 
+from easypost.constant import _FILTERS_KEY
 from easypost.models import Refund
 from easypost.services.base_service import BaseService
 
@@ -20,6 +21,8 @@ class RefundService(BaseService):
         """Retrieve a list of Shipment Refunds."""
         filters = {
             "key": "refunds",
+            "start_datetime": params.get("start_datetime"),
+            "end_datetime": params.get("end_datetime"),
         }
 
         return self._all_resources(self._model_class, filters, **params)
@@ -40,6 +43,8 @@ class RefundService(BaseService):
         params = {
             "before_id": refunds["refunds"][-1].id,
             "page_size": page_size,
+            "start_datetime": refunds.get(_FILTERS_KEY, {}).get("start_datetime"),
+            "end_datetime": refunds.get(_FILTERS_KEY, {}).get("end_datetime"),
         }
 
         if optional_params:
