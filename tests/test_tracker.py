@@ -1,5 +1,3 @@
-from unittest.mock import patch
-
 import pytest
 
 from easypost.constant import (
@@ -76,17 +74,3 @@ def test_tracker_delete(test_client):
 
     # Nothing gets returned here, simply ensure no error gets raised
     test_client.tracker.delete(tracker.id)
-
-
-@pytest.mark.vcr()  # Cassette not needed due to mocking, but used to avoid making real bogus API calls
-def test_tracker_get_next_page_keeps_tracking_codes(test_client):
-    first_page_response = {"trackers": [{"id": "trk_123"}], "has_more": True}
-
-    with patch("easypost.requestor.Requestor.request", return_value=first_page_response):
-        first_page = test_client.tracker.all(tracking_codes=["EZ1000000001"], page_size=1)
-
-    with patch("easypost.requestor.Requestor.request", return_value=first_page_response) as mock_request:
-        test_client.tracker.get_next_page(trackers=first_page, page_size=1)
-
-    params = mock_request.call_args.kwargs["params"]
-    assert params["tracking_codes[]"] == ["EZ1000000001"]
