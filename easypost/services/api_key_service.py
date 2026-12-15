@@ -6,6 +6,7 @@ from easypost.errors import FilteringError
 from easypost.models import ApiKey
 from easypost.requestor import RequestMethod, Requestor
 from easypost.services.base_service import BaseService
+from easypost.url_path import encode_path_segment
 
 
 class ApiKeyService(BaseService):
@@ -52,7 +53,7 @@ class ApiKeyService(BaseService):
 
     def enable(self, id: str) -> ApiKey:
         """Enable a child or referral customer API key."""
-        url = f"/api_keys/{id}/enable"
+        url = f"/api_keys/{encode_path_segment(id)}/enable"
 
         response = Requestor(self._client).request(method=RequestMethod.POST, url=url)
 
@@ -60,7 +61,7 @@ class ApiKeyService(BaseService):
 
     def disable(self, id: str) -> ApiKey:
         """Disable a child or referral customer API key."""
-        url = f"/api_keys/{id}/disable"
+        url = f"/api_keys/{encode_path_segment(id)}/disable"
 
         response = Requestor(self._client).request(method=RequestMethod.POST, url=url)
 

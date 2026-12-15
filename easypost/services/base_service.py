@@ -14,6 +14,7 @@ from easypost.requestor import (
     RequestMethod,
     Requestor,
 )
+from easypost.url_path import encode_path_segment
 
 
 class BaseService:
@@ -36,7 +37,7 @@ class BaseService:
 
     def _instance_url(self, class_name: str, id: str) -> str:
         """Generate an instance URL based on a class name and ID."""
-        return f"{self._class_url(class_name)}/{id}"
+        return f"{self._class_url(class_name)}/{encode_path_segment(id)}"
 
     def _create_resource(self, class_name: str, beta: bool = False, **params) -> Any:
         """Create an EasyPost object via the EasyPost API."""

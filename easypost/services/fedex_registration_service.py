@@ -4,6 +4,7 @@ from typing import Any
 from easypost.easypost_object import convert_to_easypost_object
 from easypost.requestor import RequestMethod, Requestor
 from easypost.services.base_service import BaseService
+from easypost.url_path import encode_path_segment
 
 
 class FedExRegistrationService(BaseService):
@@ -13,7 +14,7 @@ class FedExRegistrationService(BaseService):
     def register_address(self, fedex_account_number: str, **params) -> dict[str, Any]:
         """Register the billing address for a FedEx account."""
         wrapped_params = self._wrap_address_validation(params)
-        url = f"/fedex_registrations/{fedex_account_number}/address"
+        url = f"/fedex_registrations/{encode_path_segment(fedex_account_number)}/address"
 
         response = Requestor(self._client).request(method=RequestMethod.POST, url=url, params=wrapped_params)
 
@@ -23,7 +24,7 @@ class FedExRegistrationService(BaseService):
         """Request a PIN for FedEx account verification."""
         wrapped_params = self._wrap_pin_validation(params)
         wrapped_params["pin_method"] = {"option": pin_method_option}
-        url = f"/fedex_registrations/{fedex_account_number}/pin"
+        url = f"/fedex_registrations/{encode_path_segment(fedex_account_number)}/pin"
 
         response = Requestor(self._client).request(method=RequestMethod.POST, url=url, params=wrapped_params)
 
@@ -32,7 +33,7 @@ class FedExRegistrationService(BaseService):
     def validate_pin(self, fedex_account_number: str, **params) -> dict[str, Any]:
         """Validate the PIN entered by the user for FedEx account verification."""
         wrapped_params = self._wrap_pin_validation(params)
-        url = f"/fedex_registrations/{fedex_account_number}/pin/validate"
+        url = f"/fedex_registrations/{encode_path_segment(fedex_account_number)}/pin/validate"
 
         response = Requestor(self._client).request(method=RequestMethod.POST, url=url, params=wrapped_params)
 
@@ -41,7 +42,7 @@ class FedExRegistrationService(BaseService):
     def submit_invoice(self, fedex_account_number: str, **params) -> dict[str, Any]:
         """Submit invoice information to complete FedEx account registration."""
         wrapped_params = self._wrap_invoice_validation(params)
-        url = f"/fedex_registrations/{fedex_account_number}/invoice"
+        url = f"/fedex_registrations/{encode_path_segment(fedex_account_number)}/invoice"
 
         response = Requestor(self._client).request(method=RequestMethod.POST, url=url, params=wrapped_params)
 

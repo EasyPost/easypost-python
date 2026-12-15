@@ -11,6 +11,7 @@ from easypost.requestor import (
     Requestor,
 )
 from easypost.services.base_service import BaseService
+from easypost.url_path import encode_path_segment
 
 
 class InsuranceService(BaseService):
@@ -58,7 +59,7 @@ class InsuranceService(BaseService):
         return self.all(**params)
 
     def refund(self, id: str) -> Insurance:
-        url = f"/insurances/{id}/refund"
+        url = f"/insurances/{encode_path_segment(id)}/refund"
         response = Requestor(self._client).request(
             method=RequestMethod.POST,
             url=url,

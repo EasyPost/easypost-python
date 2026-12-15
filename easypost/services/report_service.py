@@ -15,6 +15,7 @@ from easypost.requestor import (
     Requestor,
 )
 from easypost.services.base_service import BaseService
+from easypost.url_path import encode_path_segment
 
 
 class ReportService(BaseService):
@@ -29,7 +30,7 @@ class ReportService(BaseService):
         if report_type is None:
             raise MissingParameterError(MISSING_PARAMETER_ERROR.format("type"))
 
-        url = f"{self._class_url(self._model_class)}/{report_type}"
+        url = f"{self._class_url(self._model_class)}/{encode_path_segment(report_type)}"
 
         response = Requestor(self._client).request(method=RequestMethod.POST, url=url, params=params)
 
@@ -47,7 +48,7 @@ class ReportService(BaseService):
         if report_type is None:
             raise MissingParameterError(MISSING_PARAMETER_ERROR.format("type"))
 
-        url = f"{self._class_url(self._model_class)}/{report_type}"
+        url = f"{self._class_url(self._model_class)}/{encode_path_segment(report_type)}"
 
         response = Requestor(self._client).request(method=RequestMethod.GET, url=url, params=params)
 

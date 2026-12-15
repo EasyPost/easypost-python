@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Next Release
+
+- Encodes ids and other path parameters as single URL path segments and rejects empty, `.` and `..` values, so an id containing `/` or `..` can no longer redirect a request to a different API resource
+- Beta requests now swap only the trailing `/v2` of `api_base` for `/beta` (previously every `v2` in the URL was replaced)
+
 ## v10.9.1 (2026-11-30)
 
 - Fixes `get_next_page` (claims, events, insurances, pickups, refunds, scan forms, shipments and trackers) dropping the `start_datetime` and `end_datetime` filters of the original `all` call

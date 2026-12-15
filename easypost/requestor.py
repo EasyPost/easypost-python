@@ -151,10 +151,11 @@ class Requestor:
         beta: bool = False,
     ) -> Tuple[str, int]:
         """Internal logic required to make a request to the EasyPost API."""
-        abs_url = f"{self._client.api_base}{url}"
-
-        if beta:
-            abs_url = abs_url.replace(API_VERSION, "beta")
+        api_base = self._client.api_base
+        if beta and api_base.endswith(f"/{API_VERSION}"):
+            # Swap only the trailing version segment of the base URL, never a "v2" elsewhere in the path.
+            api_base = api_base[: -len(API_VERSION)] + "beta"
+        abs_url = f"{api_base}{url}"
 
         params = self._objects_to_ids(param=params or {})
 
