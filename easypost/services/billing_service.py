@@ -14,6 +14,7 @@ from easypost.requestor import (
     Requestor,
 )
 from easypost.services.base_service import BaseService
+from easypost.url_path import encode_path_segment
 
 
 class BillingService(BaseService):
@@ -25,7 +26,7 @@ class BillingService(BaseService):
         """Fund your EasyPost wallet by charging your primary or secondary payment method on file."""
         endpoint, payment_method_id = self._get_payment_method_info(priority=priority)
 
-        url = f"{endpoint}/{payment_method_id}/charges"
+        url = f"{endpoint}/{encode_path_segment(payment_method_id)}/charges"
         wrapped_params = {"amount": amount}
 
         Requestor(self._client).request(method=RequestMethod.POST, url=url, params=wrapped_params)
@@ -34,7 +35,7 @@ class BillingService(BaseService):
         """Delete a payment method."""
         endpoint, payment_method_id = self._get_payment_method_info(priority=priority)
 
-        url = f"{endpoint}/{payment_method_id}"
+        url = f"{endpoint}/{encode_path_segment(payment_method_id)}"
 
         Requestor(self._client).request(method=RequestMethod.DELETE, url=url)
 

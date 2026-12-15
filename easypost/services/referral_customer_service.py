@@ -14,6 +14,7 @@ from easypost.requestor import (
     Requestor,
 )
 from easypost.services.base_service import BaseService
+from easypost.url_path import encode_path_segment
 
 
 class ReferralCustomerService(BaseService):
@@ -41,7 +42,7 @@ class ReferralCustomerService(BaseService):
 
         This function requires the Partner User's API key.
         """
-        url = f"/referral_customers/{id}"
+        url = f"/referral_customers/{encode_path_segment(id)}"
         wrapped_params = {
             "user": {
                 "email": email,

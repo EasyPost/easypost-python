@@ -13,6 +13,7 @@ TIMEOUT = 60
 # Error messages
 COMMUNICATION_ERROR = "Unexpected error communicating with EasyPost. If this problem persists please let us know at {}. Original error: {}"
 INVALID_DELIVER_ACCURACY_ERROR = "Invalid delivery_accuracy value, must be one of: {}"
+INVALID_PATH_PARAMETER_ERROR = 'Invalid path parameter: "{}"'
 INVALID_PAYMENT_METHOD_ERROR = "The chosen payment method is not valid. Please try again."
 INVALID_REQUEST_METHOD_ERROR = "Bug discovered: invalid request method: {}. Please report to {}."
 INVALID_REQUEST_PARAMETERS_ERROR = "Only GET and DELETE requests support parameters."

@@ -11,6 +11,7 @@ from easypost.requestor import (
     Requestor,
 )
 from easypost.services.base_service import BaseService
+from easypost.url_path import encode_path_segment
 
 
 class ClaimService(BaseService):
@@ -67,7 +68,7 @@ class ClaimService(BaseService):
 
     def cancel(self, id: str) -> Claim:
         """Cancel a Claim."""
-        url = f"/claims/{id}/cancel"
+        url = f"/claims/{encode_path_segment(id)}/cancel"
 
         response = Requestor(self._client).request(
             method=RequestMethod.POST,

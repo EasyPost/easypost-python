@@ -14,6 +14,7 @@ from easypost.requestor import (
     Requestor,
 )
 from easypost.services.base_service import BaseService
+from easypost.url_path import encode_path_segment
 
 
 class EventService(BaseService):
@@ -41,7 +42,7 @@ class EventService(BaseService):
 
     def retrieve_all_payloads(self, event_id: str, **params) -> dict[str, Any]:
         """Retrieve a list of Payloads for an Event."""
-        url = f"{self._class_url(self._model_class)}/{event_id}/payloads"
+        url = f"{self._class_url(self._model_class)}/{encode_path_segment(event_id)}/payloads"
 
         response = Requestor(self._client).request(method=RequestMethod.GET, url=url, params=params)
 
@@ -49,7 +50,7 @@ class EventService(BaseService):
 
     def retrieve_payload(self, event_id: str, payload_id: str, **params) -> Payload:
         """Retrieve a Payload of an Event."""
-        url = f"{self._class_url(self._model_class)}/{event_id}/payloads/{payload_id}"
+        url = f"{self._class_url(self._model_class)}/{encode_path_segment(event_id)}/payloads/{encode_path_segment(payload_id)}"
 
         response = Requestor(self._client).request(method=RequestMethod.GET, url=url, params=params)
 
